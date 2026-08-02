@@ -37,3 +37,4 @@ MCP follows a client-server architecture and there are three participants - Host
 * Whenever the host connects to a new MCP server, it creates a dedicated MCP client for that server.
 * Each MCP client maintains a dedicated connection with its corresponding MCP server.
 
+![alt](https://github.com/biswajitsundara/agentic-ai/blob/master/assets/Screenshot%202026-08-02%20130222.png)
