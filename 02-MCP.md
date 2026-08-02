@@ -38,3 +38,18 @@ MCP follows a client-server architecture and there are three participants - Host
 * Each MCP client maintains a dedicated connection with its corresponding MCP server.
 
 ![alt](https://github.com/biswajitsundara/agentic-ai/blob/master/assets/Screenshot%202026-08-02%20130222.png)
+
+### MCP Server
+* A program that provides context to MCP clients
+* A separate process that exposes capabilities: tools (functions to call), resources (data to read), and prompts (reusable templates). 
+* It doesn't know or care what LLM is using it.
+
+The flow: `Host ↔ Client ↔ Server`, using JSON-RPC messages, typically over stdio (local) or HTTP/SSE (remote).
+
+
+## 3. Build MCP Server
+Lets build a MCP Server
+* FastMCP is a popular framework for building production-ready MCP servers. It provides features such as authentication, schema validation, lifecycle management, and standard ASGI deployment options.
+* FastMCP is bundled with the official Python MCP SDK, making it the easiest way to build Python-based MCP servers.
+* However, many teams build MCP servers without FastMCP by using the native Python SDK directly. This approach provides greater flexibility for implementing custom transport behavior, non-standard authentication flows, or integrating MCP into an existing large service without adding another framework layer.
+* For example, the Slack MCP server is implemented using custom code, while the GitHub MCP server is written in Go rather than Python.
