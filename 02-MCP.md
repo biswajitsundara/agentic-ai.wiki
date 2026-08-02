@@ -99,7 +99,7 @@ if __name__ == "__main__":
 ```
 
 ```python
-//lang_graph_mcp.py
+//lang_chain_mcp.py
 
 import asyncio
 
@@ -153,3 +153,55 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
+## 4. MCP Servers (Real time)
+* Go to `claude.ai` -> Settings -> Connectors
+* We will see pre-built MCP servers like Github/Slack/Gmail
+* Now lets create and add our own MCP server
+* Since the weather MCP server runs in our local, we will have to deploy to connect to claude.ai web
+
+```python
+# weather_server_remote.py
+
+from mcp.server.fastmcp import FastMCP
+import httpx
+
+# Set host/port here, not in run()
+mcp = FastMCP("weather-server", host="0.0.0.0", port=8000)
+
+@mcp.tool()
+async def get_weather(city: str) -> str:
+    """Get the current weather for a given city."""
+    async with httpx.AsyncClient() as client:
+        geo = await client.get(
+            "https://geocoding-api.open-meteo.com/v1/search",
+            params={"name": city, "count": 1}
+        )
+        geo_data = geo.json()
+        if not geo_data.get("results"):
+            return f"Couldn't find location: {city}"
+        lat = geo_data["results"][0]["latitude"]
+        lon = geo_data["results"][0]["longitude"]
+        forecast = await client.get(
+            "https://api.open-meteo.com/v1/forecast",
+            params={"latitude": lat, "longitude": lon, "current_weather": True}
+        )
+        weather = forecast.json()["current_weather"]
+    return f"Weather in {city}: {weather['temperature']}°C, wind {weather['windspeed']} km/h"
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http")
+```
+```python
+# Run the weather API
+python weather_server.py          # running locally on port 8000
+
+
+# ngrock so we can forward the local call to remote (dev environment only)
+ngrok http 8000                   # gives you https://xxxx.ngrok-free.app
+
+We will see a message like below
+Forwarding                    https://cheek-overtone-guidable.ngrok-free.dev -> http://localhost:8000  
+
+Now go to claude-> settings -> connector -> add -> give a name, URL = https://cheek-overtone-guidable.ngrok-free.dev/mcp
+Make sure to include `/mcp`
+```
