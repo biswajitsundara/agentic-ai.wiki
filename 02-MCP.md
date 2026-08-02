@@ -54,7 +54,7 @@ Lets build a MCP Server
 * However, many teams build MCP servers without FastMCP by using the native Python SDK directly. This approach provides greater flexibility for implementing custom transport behavior, non-standard authentication flows, or integrating MCP into an existing large service without adding another framework layer.
 * For example, the Slack MCP server is implemented using custom code, while the GitHub MCP server is written in Go rather than Python.
 
-### Example
+#### Example
 * We will use the MCP servers with an AI agent (lang chain/lang graph)
 * Install `langchain-mcp-adapters langgraph langchain-openai`
 
@@ -205,7 +205,8 @@ ngrok http 8000                   # gives you https://xxxx.ngrok-free.app
 We will see a message like below
 Forwarding                    https://cheek-overtone-guidable.ngrok-free.dev -> http://localhost:8000  
 
-Now go to claude-> settings -> connector -> add -> give a name, URL = https://cheek-overtone-guidable.ngrok-free.dev/mcp
+Now go to claude-> settings -> connector -> add -> 
+give a name, URL = https://cheek-overtone-guidable.ngrok-free.dev/mcp
 Make sure to include `/mcp`
 ```
 ![alt](https://github.com/biswajitsundara/agentic-ai/blob/master/assets/custom_mcp.jpg)
@@ -217,3 +218,44 @@ Make sure to include `/mcp`
 ```console
 Weather in Bengaluru: 23.6°C, wind 12.3 km/h — via weather_api:get_weather, your MCP server.
 ```
+
+## MCP Primitives
+MCP primitives are the three core capability types that a server can expose to an AI client: Resources, Tools, and Prompts.
+* They provide a standardized way to supply data, execute actions, and structure user interactions.
+
+#### Tools (actions the LLM can invoke)
+* These are functions with side effects or computation — the LLM decides when to call them based on the conversation.
+```python
+@mcp.tool()
+async def get_weather(city: str) -> str:
+    """Get the current weather for a given city."""
+    ...
+```
+* who decides to use it: the model decides during run time based on the user prompt
+* This is nothing but executable, parameterized functions controlled and invoked by the model
+* In our example, `get_weather(city)` is a tool
+
+#### Resources — data the host can read
+* These are more like files or data sources — read-only content the host application fetches and can attach as context, similar to a GET request. 
+* The model doesn't call these on its own the way it calls tools; the host (or user) decides to attach them.
+```python
+@mcp.resource("weather://history/{city}")
+async def weather_history(city: str) -> str:
+    """Return the last 7 days of temperature readings for a city."""
+    return "Day1: 24°C\nDay2: 23°C\nDay3: 25°C..."
+```
+* Who decides to use it: typically the user/host picks a resource to attach (like picking a file to include), though some hosts let models request resources too
+* Analogy: a document, file, or database row exposed via URI
+* Example use case: exposing a config file, a log, a document, or in your case — cached historical weather data at a stable URI like weather://history/bengaluru
+
+#### Prompts — reusable templates
+* These are pre-written prompt templates the server offers, often parameterized, that a user can select (usually via a slash-command-like UI) rather than something triggered by model reasoning.
+```python
+@mcp.prompt()
+def weather_report_prompt(city: str) -> str:
+    """Generate a formatted weather report for a city."""
+    return f"Please provide a detailed weather report for {city}, including temperature, wind conditions, and a recommendation on what to wear."
+```
+* Who decides to use it: the user explicitly picks it (e.g. /weather_report_prompt in a host that supports slash commands)
+* Analogy: a canned message template, like a saved snippet
+* Example use case: standardizing how your team asks for a "full weather briefing" instead of typing it out each time
