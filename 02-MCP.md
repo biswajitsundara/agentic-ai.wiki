@@ -219,7 +219,10 @@ Make sure to include `/mcp`
 Weather in Bengaluru: 23.6°C, wind 12.3 km/h — via weather_api:get_weather, your MCP server.
 ```
 
-## MCP Primitives
+
+***
+
+## 5. MCP Primitives
 MCP primitives are the three core capability types that a server can expose to an AI client: Resources, Tools, and Prompts.
 * They provide a standardized way to supply data, execute actions, and structure user interactions.
 
