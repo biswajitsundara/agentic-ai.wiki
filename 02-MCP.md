@@ -53,3 +53,103 @@ Lets build a MCP Server
 * FastMCP is bundled with the official Python MCP SDK, making it the easiest way to build Python-based MCP servers.
 * However, many teams build MCP servers without FastMCP by using the native Python SDK directly. This approach provides greater flexibility for implementing custom transport behavior, non-standard authentication flows, or integrating MCP into an existing large service without adding another framework layer.
 * For example, the Slack MCP server is implemented using custom code, while the GitHub MCP server is written in Go rather than Python.
+
+### Example
+* We will use the MCP servers with an AI agent (lang chain/lang graph)
+* Install `langchain-mcp-adapters langgraph langchain-openai`
+
+```python
+//weather_server.py
+from mcp.server.fastmcp import FastMCP
+import httpx
+
+# Create the server
+mcp = FastMCP("weather-server")
+
+@mcp.tool()
+async def get_weather(city: str) -> str:
+    """Get the current weather for a given city."""
+    async with httpx.AsyncClient() as client:
+        # Example: using Open-Meteo (no API key needed) via geocoding + forecast
+        geo = await client.get(
+            "https://geocoding-api.open-meteo.com/v1/search",
+            params={"name": city, "count": 1}
+        )
+        geo_data = geo.json()
+        if not geo_data.get("results"):
+            return f"Couldn't find location: {city}"
+
+        lat = geo_data["results"][0]["latitude"]
+        lon = geo_data["results"][0]["longitude"]
+
+        forecast = await client.get(
+            "https://api.open-meteo.com/v1/forecast",
+            params={"latitude": lat, "longitude": lon, "current_weather": True}
+        )
+        weather = forecast.json()["current_weather"]
+
+    return (
+        f"Weather in {city}: {weather['temperature']}°C, "
+        f"wind {weather['windspeed']} km/h"
+    )
+
+if __name__ == "__main__":
+    # Runs over stdio by default
+    mcp.run(transport="stdio")
+```
+
+```python
+//lang_graph_mcp.py
+
+import asyncio
+
+from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
+from dotenv import load_dotenv
+
+load_dotenv()
+
+async def main():
+    # This IS the "host" — it spawns and manages the MCP client connection
+    client = MultiServerMCPClient(
+        {
+            "weather": {
+                "command": "python",
+                "args": ["weather_server.py"],
+                "transport": "stdio",
+            }
+        }
+    )
+
+    # Pulls tool list from the server and wraps them as LangChain tools
+    tools = await client.get_tools()
+
+    # OpenAI model
+    model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+
+    # LangGraph's prebuilt ReAct agent
+    agent = create_agent(
+        model=model,
+        tools=tools,
+    )
+
+
+    response = await agent.ainvoke(
+        {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "What's the weather in Bengaluru?",
+                }
+            ]
+        }
+    )
+
+    print(response["messages"][-1].content)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
