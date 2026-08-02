@@ -9,10 +9,11 @@ MCP (Model Context Protocol) is an open-source standard for connecting AI applic
 
 ## 1. Scenario
 Lets say we are building an AI agent that needs to connect to tools like databases, CRM systems, and Slack
-* Then it needs a custom integration for every agent-tool pair.
+* **The problem** is it needs a custom integration for every agent-tool pair.
 * Each one has to be written, tested, and maintained separately.
 * Now, if we scale this to 10 agents and 100 tools, we will end up maintaining 1,000 custom integrations.
 * It's like having a different charging cable for every phone brand.
+<br><br>
 * **MCP solves** this by giving each tool a standard interface.
 * Using MCP, we build the connector once per tool, and then any MCP-compatible AI application can use it.
 * This turns the problem from roughly N × M integrations into N + M.
@@ -21,4 +22,18 @@ Lets say we are building an AI agent that needs to connect to tools like databas
 * The maintenance shifts to whoever owns the tool rather than being duplicated across every agent that uses it.
 * So it's like a USB-C cable that can connect to any device with a USB-C port.
 
+## 2. The Architecture
+MCP follows a client-server architecture and there are three participants - Host, Client, Server
+
+### MCP Host
+* The AI application/Agent like Claude, ChatGPT
+* Coordinates and manages one or multiple MCP clients
+* The user interacts to the application/Agent -> Triggers a conversation with LLM -> LLM decides which tool to call
+
+### MCP Client
+* Maintains a connection to an MCP server and obtains context, tools, and resources from MCP server for the MCP host to use
+* Lives inside the host, with one MCP client instance created for each MCP server connection
+* Handles the actual protocol communication: sending requests, receiving responses, keeping the connection alive
+* Whenever the host connects to a new MCP server, it creates a dedicated MCP client for that server.
+* Each MCP client maintains a dedicated connection with its corresponding MCP server.
 
