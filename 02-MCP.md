@@ -159,6 +159,7 @@ if __name__ == "__main__":
 * Now lets create and add our own MCP server
 * Since the weather MCP server runs in our local, we will have to deploy to connect to claude.ai web
 
+#### MCP Server Code
 ```python
 # weather_server_remote.py
 
@@ -191,9 +192,11 @@ async def get_weather(city: str) -> str:
 if __name__ == "__main__":
     mcp.run(transport="streamable-http")
 ```
+
+#### Start the MCP server
 ```python
 # Run the weather API
-python weather_server.py          # running locally on port 8000
+python weather_server_remote.py          # running locally on port 8000
 
 
 # ngrock so we can forward the local call to remote (dev environment only)
@@ -204,4 +207,13 @@ Forwarding                    https://cheek-overtone-guidable.ngrok-free.dev -> 
 
 Now go to claude-> settings -> connector -> add -> give a name, URL = https://cheek-overtone-guidable.ngrok-free.dev/mcp
 Make sure to include `/mcp`
+```
+![alt](https://github.com/biswajitsundara/agentic-ai/blob/master/assets/custom_mcp.jpg)
+
+#### Test the MCP
+* Go to claude
+* Ask the question: `Using weather_api, what's the weather in Bengaluru?`
+* The answer would come similar to this.
+```console
+Weather in Bengaluru: 23.6°C, wind 12.3 km/h — via weather_api:get_weather, your MCP server.
 ```
