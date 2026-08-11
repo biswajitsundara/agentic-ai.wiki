@@ -1,31 +1,100 @@
-## Core Foundations & Architecture
-1. **Agent Harness** & Core Runtime
+## I. Core Foundations & Architecture
 
-1. **Agent Design Patterns** (ReAct, Multi-Agent, Orchestration, Reflexion)
+1. **Foundational LLM Mechanics**
+   * How LLMs Work: Tokens, Context Windows & Probabilistic Generation
+   * Prompt Engineering, In-Context Steering & Structured Outputs
+   * Function Calling, Tool Use & Latency/Cost Constraint Basics
 
-1. **Tools & Function Calling**
+2. **The Modern AI Stack & Ecosystem**
+   * Infrastructure Layer: Model Providers, Inference Engines & Tooling
+   * Developer Experience: Agent Skills, Coding Assistants & Vibe Coding
+   * Reliability Basics, Token Budgets & Failure Mode Prevention
 
-1. **Model Context Protocol** (MCP)
+3. **Agentic Architecture & Design Patterns**
+   * Defining "Agentic": Autonomy, Decision Loops & Reasoning Engines
+   * Core Agent Patterns: ReAct, Reflexion, Planning & Self-Correction
+   * Orchestration Frameworks: LangChain & LangGraph Deep Dive
 
-## Context & Information Access
-1. **Memory & Context Management** (Short-term, Long-term, Working Memory)
+4. **Multi-Agent Systems & Protocol Standards**
+   * Multi-Agent Collaboration, Swarm Intelligence & Orchestration Patterns
+   * Model Context Protocol (MCP) Integration & Tool Standardisation
+   * Agent-to-Agent (A2A) Protocols, Delegation & Distributed Workflows
 
-1. **Agentic RAG** (Router, Hybrid Search, Query Decomposition)
+5. **Agent Harness & Core Runtime**
+   * Agent Harness Design, State Engines & Event-Driven Execution Loops
+   * Sandbox Execution, Environment Interfaces & State Persistence
+   * Failure Recovery, Replay Buffers & Human Override Hooks
 
-## Safety, Control & Governance
-1. **Guardrails** (Input/Output Filtering, Topic Control)
 
-1. **Security & Sandboxing** (Prompt Injection, Execution Isolation, Permissions)
+## II. Context & Information Access
 
-1. **Human-in-the-Loop (HITL)** & **Governance** (Approval Workflows, Feedback Loops)
+1. **Context Engineering & Prompt Design**
+   * Context Engineering: Beyond Simple Prompts & System Instructions
+   * Dynamic Context Windows, Token Budgeting & Information Density
+   * Structured Outputs, Schema Enforcement & In-Context Steering
 
-## Operational Excellence & Lifecycle
-1. **Observability, Tracing & Telemetry** (Execution Logs, Step Tracing, Debugging)
+2. **Memory Systems & Architecture**
+   * Short-Term, Long-Term & Working Memory Models
+   * State Management, Conversation History & Session Persistence
+   * Memory Retrieval, Summarization & Cross-Session Recall
 
-1. **Evaluation, Testing & Benchmarking** (LLM-as-a-Judge, Regression Testing, Trajectory Quality)
+3. **Foundational RAG (Anchoring AI in Truth)**
+   * Vector Databases, Embedding Models & Indexing Strategies
+   * Document Processing: Dynamic Chunking & Metadata Enrichment
+   * Semantic Retrieval, Dense vs. Sparse Search & Re-ranking
 
-1. **Deployment & Infrastructure** (Environment Management, CI/CD, Containerization)
+4. **Agentic & Advanced RAG Patterns**
+   * Query Transformation, Decomposition & Multi-Query Expansion
+   * Intent-Based Query Routing & Hybrid Search Integration
+   * Self-Correction, Corrective RAG (CRAG) & Adaptive Retrieval Loops
 
-1. **Scaling & Load Balancing** (Concurrency, Rate Limits, State Persistence)
 
-1. **Cost & Token Optimization** (Caching, Model Routing, Budgeting)
+
+## III. Safety, Control & Governance
+
+*   **Understanding the AI Threat Surface**
+    *   Hallucinations, Jailbreaks & Common Attack Vectors
+    *   Data Privacy, PII Protection & Secure Data Handling
+*   **Guardrails & Runtime Controls**
+    *   Input/Output Filtering & Policy Enforcement
+    *   Topic Control, Scope Alignment & Hallucination Mitigation
+    *   Runtime Checks & Fallback Mechanisms
+*   **Security & Sandboxing**
+    *   Prompt Injection Defense (Direct & Indirect)
+    *   Execution Isolation & Code Sandboxing
+    *   Permissions, RBAC & API Access Control
+*   **Human-in-the-Loop (HITL) & Workflow Governance**
+    *   Human Approval Workflows & Interventions
+    *   Feedback Loops, Curation & Continuous Alignment
+*   **Red Teaming & Production Readiness**
+    *   Adversarial Red Teaming & Vulnerability Assessment
+    *   Observability, Audit Logging & Compliance Standards
+    *   Production Readiness & Benchmark Testing
+
+
+## IV. Operational Excellence & Lifecycle
+
+1. **Observability, Tracing & Telemetry**
+   * Execution Logs, Step Tracing & Trajectory Visualizations
+   * Real-Time Monitoring & Production Reliability
+   * Survey of AI Observability Platforms (LangSmith, Phoenix, Arize, Datadog)
+
+2. **Evaluation, Testing & Quality Assurance**
+   * Why Traditional Software Testing Fails for Non-Deterministic AI
+   * Golden Datasets, Failure Analysis & Edge-Case Identification
+   * Continuous Eval Loops: Catching Regressions & Hallucinations Before Production
+
+3. **Benchmarking & Automated Evals**
+   * LLM-as-a-Judge Design Patterns & Metric Calibration
+   * Trajectory Quality Evaluation & Multi-Step Agent Scoring
+   * Automated CI/CD Regression Testing for AI Pipelines
+
+4. **Cost, Performance & Token Optimization**
+   * Caching Strategies (Semantic Caching, Exact Match, Prompt Caching)
+   * Dynamic Model Routing, Distillation & Token Budgeting
+   * Rate Limits, Latency Optimization & Concurrency Management
+
+5. **Deployment & Enterprise Infrastructure**
+   * Environment Management, Containerization & CI/CD Pipelines
+   * State Persistence, Memory Storage & Session Recovery
+   * Scaling Strategies, Load Balancing & High-Availability Architecture
