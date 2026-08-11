@@ -23,7 +23,7 @@
 5. **Agent Harness & Core Runtime**
    * Agent Harness Design, State Engines & Event-Driven Execution Loops
    * Sandbox Execution, Environment Interfaces & State Persistence
-   * Failure Recovery, Replay Buffers & Human Override Hooks
+   * Failure Recovery, Loop Detection & Circuit Breakers (Timeouts, Replay Buffers, Human Overrides)
 
 
 ## II. Context & Information Access
@@ -62,6 +62,7 @@
 *   **Security & Sandboxing**
     *   Prompt Injection Defense (Direct & Indirect)
     *   Execution Isolation & Code Sandboxing
+    *   Tool Gateway Architecture (API Proxy, OAuth Delegation, Rate Limiting & Unified Tool Registries)
     *   Permissions, RBAC & API Access Control
 *   **Human-in-the-Loop (HITL) & Workflow Governance**
     *   Human Approval Workflows & Interventions
@@ -98,3 +99,4 @@
    * Environment Management, Containerization & CI/CD Pipelines
    * State Persistence, Memory Storage & Session Recovery
    * Scaling Strategies, Load Balancing & High-Availability Architecture
+   * Resilience & High Availability (Circuit Breakers, Retry Strategies, Bulkheads & Graceful Fallbacks)
