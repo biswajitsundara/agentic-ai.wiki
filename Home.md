@@ -27,39 +27,39 @@
 
 # B. Context Engineering, Information Access & Memory
 
-1. **Context Engineering & Prompt Design**
+### 1. Context Engineering & Prompt Design
    * **Advanced Context Engineering:** Beyond Simple System Prompts & Hardcoded Contexts (System Instruction)
    * **Dynamic Context Windows:** Token Budgeting, Information Density Optimization & Context Compression
    * **In-Context Steering:** Schema Enforcement, Output Parsing & Fallback Parsing Strategies
 
-2. **Persistent Memory Systems & Architecture**
+### 2. Persistent Memory Systems & Architecture
    * **Memory Taxonomies:** Short-Term (Thread/Session), Long-Term, Working Memory, Episodic & Semantic Memory
    * **State Management & Storage:** Redis & PostgreSQL Persistence, Conversation History & Session Recovery
    * **Memory Lifecycle Management:** Controlled Writes, Provenance Tracking, Summarization Loops, Memory Retrieval, Cross-Session Recall, TTL, Updates & Deletions
    * **Memory Governance:** Conflicting Memory Resolution, Memory-Pollution Prevention & Cost-Aware Context Management
 
-3. **Production RAG (Ingestion & Indexing Pipeline)**
+### 3. Production RAG (Ingestion & Indexing Pipeline)
    * **Data Ingestion & Parsing:** Production Parsing, Noise Cleaning, Structure-Aware & Document-Layout Chunking
    * **Metadata & Document Identity:** Metadata Enrichment, Unique Document ID Tracking, Deduplication & Versioning
    * **Incremental Indexing:** Real-Time Sync, Deletion Propagation, Pipeline Triggers & Re-indexing Strategies
    * **Vector Storage & Embedding Strategy:** Vector Databases, Embedding Models & Indexing Strategies
    * **Hybrid Retrieval & Re-Ranking:** Dynamic Chunking, Semantic Retrieval
 
-4. **Advanced Retrieval, Context Assembly & Evaluation**
+### 4. Advanced Retrieval, Context Assembly & Evaluation
    * **Hybrid Search Systems:** Keyword (BM25) + Dense Vector Retrieval, Sparse Embeddings & Hybrid Fusion Scoring
    * **Search Optimization:** Metadata Filtering, Re-ranking Models (Cohere, Cross-Encoders) & Diversity Sampling
    * **Context Assembly & Grounding:** Citation Generation, Context Compression, Confidence Scoring & Abstention Mechanics
    * **RAG Evaluation & Testing:** Golden Retrieval Question Sets, Retrieval Metrics (MRR, NDCG, Hit Rate), Failure Analysis & Data Access Control
 
 
-5. **Agentic & Advanced RAG Patterns**
-   * Query Transformation, Decomposition & Multi-Query Expansion
-   * Intent-Based Query Routing & Hybrid Search Integration
-   * Self-Correction, Corrective RAG (CRAG) & Adaptive Retrieval Loops
+### 5. Agentic & Advanced RAG Patterns
+   * **Query Transformation & Decomposition:** Multi-Query Expansion, Sub-Query Decomposition, Query Rewriting & HyDE (Hypothetical Document Embeddings)
+   * **Intent-Based Routing & Hybrid Search Integration:** Query Intent Classification, Semantic Routing, Tool Selection & Dynamic Data Source Dispatching
+   * **Self-Correction & Adaptive Retrieval:** Corrective RAG (CRAG), Active Retrieval Loops, Self-RAG Refinement & Dynamic Fallback Execution
+   * **Agentic Execution & Reasoning Loops:** Planning Mechanics, Multi-Step Tool Orchestration, ReAct Loops & Reflection Frameworks
 
 
-
-## III. Safety, Control & Governance
+# C. Safety, Control & Governance
 
 *   **Understanding the AI Threat Surface**
     *   Hallucinations, Jailbreaks & Common Attack Vectors
