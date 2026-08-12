@@ -59,30 +59,53 @@
    * **Agentic Execution & Reasoning Loops:** Planning Mechanics, Multi-Step Tool Orchestration, ReAct Loops & Reflection Frameworks
 
 
-# C. Safety, Control & Governance
+# C. Tool Management, Security & Governance
 
-*   **Understanding the AI Threat Surface**
-    *   Hallucinations, Jailbreaks & Common Attack Vectors
-    *   Data Privacy, PII Protection & Secure Data Handling
-*   **Guardrails & Runtime Controls**
+### 1. Typed Tools, Contracts & Boundary Control
+   * **Tool Contract Design:** Typed Tool Contracts, Pydantic Schema Validation & Input Sanitization
+   * **Security & Authorization:** Risk Tiers, Granular Authorization, Multi-Tenant Isolation & Approval Policies
+   * **Result Validation & Auditability:** Post-Execution Validation, Payload Inspection & Audit Logging
+
+### 2. Controlled Tool & MCP Gateway
+   * **Gateway Architecture:** API Proxy, Unified Tool Registries, Secret Management & OAuth Delegation
+   * **MCP behind the Gateway:** Standardizing External Tool Access, Discovery, and Isolation behind an Enterprise Proxy
+   * **Execution Policies:** Timeouts, Retries, Idempotency Keys, Rate Limiting & Circuit Breakers
+
+### 3. AI Threat Surface & Security Defenses
+   * **Adversarial Security:** Direct & Indirect Prompt Injection Defenses, System Prompt Leaks & Jailbreak Defenses
+   * **Data Security & Privacy:** PII Detection, Redaction, Data Masking, Data Loss Prevention (DLP) & Secure Data Handling
+   * **Execution Isolation:** Code Execution Sandboxes (Docker, gVisor, E2B) & Network Access Isolation
+
+### 4. Governance, HITL & Workflow Control
+   * **Durable Human-in-the-Loop:** Human Approval Workflows, Interrupt/Resume Execution, Escalation Rules & Override Hooks
+   * **Auditable Governance:** Decision Traceability, Policy Compliance (EU AI Act, NIST RMF, SOC2, HIPAA) & Feedback Loops
+
+### 5. Understanding the AI Threat Surface
+    * Hallucinations, Jailbreaks & Common Attack Vectors
+    * Data Privacy, PII Protection & Secure Data Handling
+
+### 6. Guardrails & Runtime Controls
     *   Input/Output Filtering & Policy Enforcement
     *   Topic Control, Scope Alignment & Hallucination Mitigation
     *   Runtime Checks & Fallback Mechanisms
-*   **Security & Sandboxing**
+
+### 7. Security & Sandboxing 
     *   Prompt Injection Defense (Direct & Indirect)
     *   Execution Isolation & Code Sandboxing
     *   Tool Gateway Architecture (API Proxy, OAuth Delegation, Rate Limiting & Unified Tool Registries)
     *   Permissions, RBAC & API Access Control
-*   **Human-in-the-Loop (HITL) & Workflow Governance**
+
+### 8. Human-in-the-Loop (HITL) & Workflow Governance
     *   Human Approval Workflows & Interventions
     *   Feedback Loops, Curation & Continuous Alignment
-*   **Red Teaming & Production Readiness**
+
+### 9. Red Teaming & Production Readiness
     *   Adversarial Red Teaming & Vulnerability Assessment
     *   Observability, Audit Logging & Compliance Standards
     *   Production Readiness & Benchmark Testing
 
 
-## IV. Operational Excellence & Lifecycle
+# IV. Operational Excellence & Lifecycle
 
 1. **Observability, Tracing & Telemetry**
    * Execution Logs, Step Tracing & Trajectory Visualizations
