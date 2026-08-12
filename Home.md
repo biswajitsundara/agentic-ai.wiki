@@ -1,49 +1,58 @@
-## I. Core Foundations & Architecture
+# A. Core Foundations & Architecture
 
-1. **Foundational LLM Mechanics**
-   * How LLMs Work: Tokens, Context Windows & Probabilistic Generation
-   * Prompt Engineering, In-Context Steering & Structured Outputs
-   * Function Calling, Tool Use & Latency/Cost Constraint Basics
+1. **Foundational LLM Mechanics & System Constraints**
+   * **How LLMs Work:** Tokens, Context Windows, Attention Mechanics & Probabilistic Generation
+   * **Prompt Engineering & Steering:** In-Context Learning, System Instructions, Few-Shot Alignment & Structured Outputs
+   * **Function Calling & Tool Mechanics:** Schema Enforcement (Pydantic/JSON Schema), Tool Definitions & Execution Boundaries
+   * **Practical System Constraints:** Latency Budgets, Cost Controls, Rate Limits & Reliability Fundamentals
+   * **System Design Basics:** Token Budgets, Rate Limits, Context Shrinkage & Failure Mode Prevention
 
-2. **The Modern AI Stack & Ecosystem**
-   * Infrastructure Layer: Model Providers, Inference Engines & Tooling
-   * Developer Experience: Agent Skills, Coding Assistants & Vibe Coding
-   * Reliability Basics, Token Budgets & Failure Mode Prevention
+2. **Agentic Architecture & Design Patterns**
+   * **Defining "Agentic":** Autonomy, Decision Loops, Deterministic Bounds & Reasoning Engines
+   * **Core Agent Patterns:** ReAct, Reflexion, Planning, Self-Correction & Plan-and-Execute
+   * **Orchestration Frameworks:** LangChain & LangGraph Deep Dive (Graph State, Nodes, Edges & Conditional Routing)
+   * **Framework Alternatives:** LlamaIndex, AutoGen, CrewAI & Native Runtime Harnesses
 
-3. **Agentic Architecture & Design Patterns**
-   * Defining "Agentic": Autonomy, Decision Loops & Reasoning Engines
-   * Core Agent Patterns: ReAct, Reflexion, Planning & Self-Correction
-   * Orchestration Frameworks: LangChain & LangGraph Deep Dive
+3. **Multi-Agent Systems & Protocol Standards**
+   * **Multi-Agent Orchestration:** Hierarchical Delegation, Specialist Networks, Swarm Intelligence & Handoff Patterns
+   * **Constrained Multi-Agent Coordination:** A2A-style Handoffs, Agent Identity & Permission Boundaries
+   * **Failure Modes in Multi-Agent Systems:** Cascade Failure Propagation, Infinite Loops & When NOT to Use Multi-Agent Architecture
+   * **Model Context Protocol (MCP):** MCP Specification, Standardized Tool Discovery & Agent-to-Agent (A2A) Protocols
 
-4. **Multi-Agent Systems & Protocol Standards**
-   * Multi-Agent Collaboration, Swarm Intelligence & Orchestration Patterns
-   * Model Context Protocol (MCP) Integration & Tool Standardisation
-   * Agent-to-Agent (A2A) Protocols, Delegation & Distributed Workflows
-
-5. **Agent Harness & Core Runtime**
-   * Agent Harness Design, State Engines & Event-Driven Execution Loops
-   * Sandbox Execution, Environment Interfaces & State Persistence
-   * Failure Recovery, Loop Detection & Circuit Breakers (Timeouts, Replay Buffers, Human Overrides)
+4. **Agent Harness & Core Runtime**
+   * **Harness Architecture:** State Engines, Event-Driven Execution Loops & Context Assembly
+   * **Execution Environment:** Sandbox Execution, Code Sandboxing, Environment Interfaces & State Persistence
+   * **Resilience & Loop Control:** Timeouts, Loop Detection, Replay Buffers, Failure Recovery & Circuit Breakers
 
 
-## II. Context & Information Access
+# B. Context Engineering, Information Access & Memory
 
 1. **Context Engineering & Prompt Design**
-   * Context Engineering: Beyond Simple Prompts & System Instructions
-   * Dynamic Context Windows, Token Budgeting & Information Density
-   * Structured Outputs, Schema Enforcement & In-Context Steering
+   * **Advanced Context Engineering:** Beyond Simple System Prompts & Hardcoded Contexts (System Instruction)
+   * **Dynamic Context Windows:** Token Budgeting, Information Density Optimization & Context Compression
+   * **In-Context Steering:** Schema Enforcement, Output Parsing & Fallback Parsing Strategies
 
-2. **Memory Systems & Architecture**
-   * Short-Term, Long-Term & Working Memory Models
-   * State Management, Conversation History & Session Persistence
-   * Memory Retrieval, Summarization & Cross-Session Recall
+2. **Persistent Memory Systems & Architecture**
+   * **Memory Taxonomies:** Short-Term (Thread/Session), Long-Term, Working Memory, Episodic & Semantic Memory
+   * **State Management & Storage:** Redis & PostgreSQL Persistence, Conversation History & Session Recovery
+   * **Memory Lifecycle Management:** Controlled Writes, Provenance Tracking, Summarization Loops, Memory Retrieval, Cross-Session Recall, TTL, Updates & Deletions
+   * **Memory Governance:** Conflicting Memory Resolution, Memory-Pollution Prevention & Cost-Aware Context Management
 
-3. **Foundational RAG (Anchoring AI in Truth)**
-   * Vector Databases, Embedding Models & Indexing Strategies
-   * Document Processing: Dynamic Chunking & Metadata Enrichment
-   * Semantic Retrieval, Dense vs. Sparse Search & Re-ranking
+3. **Production RAG (Ingestion & Indexing Pipeline)**
+   * **Data Ingestion & Parsing:** Production Parsing, Noise Cleaning, Structure-Aware & Document-Layout Chunking
+   * **Metadata & Document Identity:** Metadata Enrichment, Unique Document ID Tracking, Deduplication & Versioning
+   * **Incremental Indexing:** Real-Time Sync, Deletion Propagation, Pipeline Triggers & Re-indexing Strategies
+   * **Vector Storage & Embedding Strategy:** Vector Databases, Embedding Models & Indexing Strategies
+   * **Hybrid Retrieval & Re-Ranking:** Dynamic Chunking, Semantic Retrieval
 
-4. **Agentic & Advanced RAG Patterns**
+4. **Advanced Retrieval, Context Assembly & Evaluation**
+   * **Hybrid Search Systems:** Keyword (BM25) + Dense Vector Retrieval, Sparse Embeddings & Hybrid Fusion Scoring
+   * **Search Optimization:** Metadata Filtering, Re-ranking Models (Cohere, Cross-Encoders) & Diversity Sampling
+   * **Context Assembly & Grounding:** Citation Generation, Context Compression, Confidence Scoring & Abstention Mechanics
+   * **RAG Evaluation & Testing:** Golden Retrieval Question Sets, Retrieval Metrics (MRR, NDCG, Hit Rate), Failure Analysis & Data Access Control
+
+
+5. **Agentic & Advanced RAG Patterns**
    * Query Transformation, Decomposition & Multi-Query Expansion
    * Intent-Based Query Routing & Hybrid Search Integration
    * Self-Correction, Corrective RAG (CRAG) & Adaptive Retrieval Loops
