@@ -67,7 +67,7 @@
    * **Result Validation & Auditability:** Post-Execution Validation, Payload Inspection & Audit Logging
 
 ### 2. Controlled Tool & MCP Gateway
-   * **Gateway Architecture:** API Proxy, Unified Tool Registries, Secret Management & OAuth Delegation
+   * **Gateway Architecture:** API Proxy, Unified Tool Registries, Secret Management & OAuth Delegation, Permissions, RBAC & API Access Control
    * **MCP behind the Gateway:** Standardizing External Tool Access, Discovery, and Isolation behind an Enterprise Proxy
    * **Execution Policies:** Timeouts, Retries, Idempotency Keys, Rate Limiting & Circuit Breakers
 
@@ -80,29 +80,15 @@
    * **Durable Human-in-the-Loop:** Human Approval Workflows, Interrupt/Resume Execution, Escalation Rules & Override Hooks
    * **Auditable Governance:** Decision Traceability, Policy Compliance (EU AI Act, NIST RMF, SOC2, HIPAA) & Feedback Loops
 
-### 5. Understanding the AI Threat Surface
-    * Hallucinations, Jailbreaks & Common Attack Vectors
-    * Data Privacy, PII Protection & Secure Data Handling
+### 5. Guardrails & Runtime Controls
+* Input/Output Filtering & Policy Enforcement
+* Topic Control, Scope Alignment & Hallucination Mitigation
+* Runtime Checks & Fallback Mechanisms
 
-### 6. Guardrails & Runtime Controls
-    *   Input/Output Filtering & Policy Enforcement
-    *   Topic Control, Scope Alignment & Hallucination Mitigation
-    *   Runtime Checks & Fallback Mechanisms
-
-### 7. Security & Sandboxing 
-    *   Prompt Injection Defense (Direct & Indirect)
-    *   Execution Isolation & Code Sandboxing
-    *   Tool Gateway Architecture (API Proxy, OAuth Delegation, Rate Limiting & Unified Tool Registries)
-    *   Permissions, RBAC & API Access Control
-
-### 8. Human-in-the-Loop (HITL) & Workflow Governance
-    *   Human Approval Workflows & Interventions
-    *   Feedback Loops, Curation & Continuous Alignment
-
-### 9. Red Teaming & Production Readiness
-    *   Adversarial Red Teaming & Vulnerability Assessment
-    *   Observability, Audit Logging & Compliance Standards
-    *   Production Readiness & Benchmark Testing
+### 6. Red Teaming & Production Readiness
+* Adversarial Red Teaming & Vulnerability Assessment
+* Observability, Audit Logging & Compliance Standards
+* Production Readiness & Benchmark Testing
 
 
 # IV. Operational Excellence & Lifecycle
