@@ -1,25 +1,25 @@
 # A. Core Foundations & Architecture
 
-1. **Foundational LLM Mechanics & System Constraints**
+### 1. Foundational LLM Mechanics & System Constraints
    * **How LLMs Work:** Tokens, Context Windows, Attention Mechanics & Probabilistic Generation
    * **Prompt Engineering & Steering:** In-Context Learning, System Instructions, Few-Shot Alignment & Structured Outputs
    * **Function Calling & Tool Mechanics:** Schema Enforcement (Pydantic/JSON Schema), Tool Definitions & Execution Boundaries
    * **Practical System Constraints:** Latency Budgets, Cost Controls, Rate Limits & Reliability Fundamentals
    * **System Design Basics:** Token Budgets, Rate Limits, Context Shrinkage & Failure Mode Prevention
 
-2. **Agentic Architecture & Design Patterns**
+### 2. Agentic Architecture & Design Patterns
    * **Defining "Agentic":** Autonomy, Decision Loops, Deterministic Bounds & Reasoning Engines
    * **Core Agent Patterns:** ReAct, Reflexion, Planning, Self-Correction & Plan-and-Execute
    * **Orchestration Frameworks:** LangChain & LangGraph Deep Dive (Graph State, Nodes, Edges & Conditional Routing)
    * **Framework Alternatives:** LlamaIndex, AutoGen, CrewAI & Native Runtime Harnesses
 
-3. **Multi-Agent Systems & Protocol Standards**
+### 3. Multi-Agent Systems & Protocol Standards
    * **Multi-Agent Orchestration:** Hierarchical Delegation, Specialist Networks, Swarm Intelligence & Handoff Patterns
    * **Constrained Multi-Agent Coordination:** A2A-style Handoffs, Agent Identity & Permission Boundaries
    * **Failure Modes in Multi-Agent Systems:** Cascade Failure Propagation, Infinite Loops & When NOT to Use Multi-Agent Architecture
    * **Model Context Protocol (MCP):** MCP Specification, Standardized Tool Discovery & Agent-to-Agent (A2A) Protocols
 
-4. **Agent Harness & Core Runtime**
+### 4. Agent Harness & Core Runtime
    * **Harness Architecture:** State Engines, Event-Driven Execution Loops & Context Assembly
    * **Execution Environment:** Sandbox Execution, Code Sandboxing, Environment Interfaces & State Persistence
    * **Resilience & Loop Control:** Timeouts, Loop Detection, Replay Buffers, Failure Recovery & Circuit Breakers
