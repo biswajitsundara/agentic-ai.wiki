@@ -110,7 +110,7 @@
 * **Operations & Reliability:** Load Testing, Incident Recovery, Cost Estimation Models & Operational Runbooks
 
 
-## E. Evaluation, Observability, Cost & Production Readiness
+# E. Evaluation, Observability, Cost & Production Readiness
 
 ### 1. Evaluation Frameworks & Quality Assurance
 * **Non-Deterministic Testing:** Why Traditional Unit Tests Fail & Building Golden Datasets
@@ -132,30 +132,7 @@
 * **Architecture Review Board (ARB):** Conducting Architecture, Threat-Model, Evaluation-Coverage & Scalability Reviews
 * **Engineering Communication:** Writing Architectural Decision Records (ADRs), Trade-off Analysis & Remediation Plans
 * **Evidence & Portfolio Artifacts:** Architecture Walkthroughs, Production-Path Demos, Failure-Recovery Presentations & Case Studies
-# IV. Operational Excellence & Lifecycle
 
-1. **Observability, Tracing & Telemetry**
-   * Execution Logs, Step Tracing & Trajectory Visualizations
-   * Real-Time Monitoring & Production Reliability
-   * Survey of AI Observability Platforms (LangSmith, Phoenix, Arize, Datadog)
-
-2. **Evaluation, Testing & Quality Assurance**
-   * Why Traditional Software Testing Fails for Non-Deterministic AI
-   * Golden Datasets, Failure Analysis & Edge-Case Identification
-   * Continuous Eval Loops: Catching Regressions & Hallucinations Before Production
-
-3. **Benchmarking & Automated Evals**
-   * LLM-as-a-Judge Design Patterns & Metric Calibration
-   * Trajectory Quality Evaluation & Multi-Step Agent Scoring
-   * Automated CI/CD Regression Testing for AI Pipelines
-
-4. **Cost, Performance & Token Optimization**
-   * Caching Strategies (Semantic Caching, Exact Match, Prompt Caching)
-   * Dynamic Model Routing, Distillation & Token Budgeting
-   * Rate Limits, Latency Optimization & Concurrency Management
-
-5. **Deployment & Enterprise Infrastructure**
-   * Environment Management, Containerization & CI/CD Pipelines
-   * State Persistence, Memory Storage & Session Recovery
+### 5. Scaling Strategies
    * Scaling Strategies, Load Balancing & High-Availability Architecture
    * Resilience & High Availability (Circuit Breakers, Retry Strategies, Bulkheads & Graceful Fallbacks)
