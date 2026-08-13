@@ -91,6 +91,47 @@
 * Production Readiness & Benchmark Testing
 
 
+# D. Async Services, API Architecture & Infrastructure
+
+### 1. Production API Contracts & Services
+* **REST & Async Interfaces:** FastAPI Contracts, Request/Response Schemas, Authentication Context & Tenant Isolation
+* **Job & Session Management:** Async Job Creation, Task ID Tracking, Status Polling & Idempotent Requests
+* **Service Health:** Readiness Probes, Liveness Checks, Graceful Degradation & System Metrics Endpoints
+
+### 2. Asynchronous Processing & Task Workers
+* **Distributed Task Queues:** Celery, Redis, RabbitMQ & Temporal Integration
+* **Task Resiliency:** Worker Recovery, Retries, Dead-Letter Queues (DLQ), Task Cancellations & Workflow Resumption
+* **Real-Time Streaming:** Server-Sent Events (SSE), WebSockets, Chunked Responses & Progress Streaming
+
+### 3. Containerization, CI/CD & Production Infrastructure
+* **Container Architecture:** Docker, Multi-Stage Builds, Docker Compose, Microservice Integration (API/Worker/DB/Redis)
+* **Environment & Config Management:** Secrets Management, Environment Separation & Secure Deployment Pipelines
+* **Deployment & CI/CD:** Automated Pipelines, Kubernetes Orchestration, Cloud Deployment (AWS/GCP/Azure) & Rollback Strategies
+* **Operations & Reliability:** Load Testing, Incident Recovery, Cost Estimation Models & Operational Runbooks
+
+
+## E. Evaluation, Observability, Cost & Production Readiness
+
+### 1. Evaluation Frameworks & Quality Assurance
+* **Non-Deterministic Testing:** Why Traditional Unit Tests Fail & Building Golden Datasets
+* **Evaluation Methodologies:** Deterministic Checks, Heuristic Rules, Embedding Distances & LLM-as-a-Judge Design Patterns
+* **Trajectory & Agent Evals:** Multi-Step Agent Trajectory Scoring, Tool Choice Evaluation & Hallucination Metrics
+* **Continuous Testing:** Failure Analysis, Automated CI/CD Evaluation Gates & Regression Prevention
+
+### 2. Observability, Tracing & Telemetry
+* **End-to-End Tracing:** Execution Logs, Step Tracing, Graph Trajectory Visualizations & Debugging Tools
+* **Platform Ecosystem:** Survey & Setup of AI Observability Platforms (LangSmith, Arize Phoenix, OpenTelemetry, Datadog)
+* **Production Metrics:** Latency Buckets, Token Consumption, Cost Visibility & Real-Time Failure Monitoring
+
+### 3. Cost, Latency & Token Optimization
+* **Caching Architectures:** Exact-Match Caching, Semantic Caching & Prompt Caching Mechanisms
+* **Model Strategy:** Model Distillation, Small Language Models (SLMs), Dynamic Model Routing & Fallback Tiering
+* **Traffic Control:** Token Budgeting, Cost Caps, Rate Limiters & Concurrency Controls
+
+### 4. Architecture Review & Senior Engineering Communication
+* **Architecture Review Board (ARB):** Conducting Architecture, Threat-Model, Evaluation-Coverage & Scalability Reviews
+* **Engineering Communication:** Writing Architectural Decision Records (ADRs), Trade-off Analysis & Remediation Plans
+* **Evidence & Portfolio Artifacts:** Architecture Walkthroughs, Production-Path Demos, Failure-Recovery Presentations & Case Studies
 # IV. Operational Excellence & Lifecycle
 
 1. **Observability, Tracing & Telemetry**
